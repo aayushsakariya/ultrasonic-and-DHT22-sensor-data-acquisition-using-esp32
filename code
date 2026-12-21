@@ -1,0 +1,40 @@
+#include "DHTesp.h"
+const int TRIG = 23;
+const int ECHO = 22;
+const int LED = 21;
+const int DHT = 26;
+
+DHTesp dhtSensor;
+
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(115200);
+  Serial.println("Hello, ESP32!");
+  pinMode(TRIG,OUTPUT);
+  pinMode(ECHO,INPUT);
+  pinMode(LED, OUTPUT);
+  dhtSensor.setup(DHT, DHTesp::DHT22);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  digitalWrite(TRIG,HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG,LOW);
+  long duration = pulseIn(ECHO,HIGH);
+  float cm = duration * 0.034 / 2;
+  Serial.println(cm);
+  TempAndHumidity  data = dhtSensor.getTempAndHumidity();
+  Serial.println("Temp: " + String(data.temperature) + "°C");
+  Serial.println("Humidity: " + String(data.humidity) + "%");
+  Serial.println("---");
+  delay(2000);
+
+  
+  if(cm>=100 || data.temperature>=20 && data.humidity>=30){
+  digitalWrite(LED, HIGH);
+  delay(1000);
+  digitalWrite(LED , LOW);
+  delay(1000);} // 
+}
