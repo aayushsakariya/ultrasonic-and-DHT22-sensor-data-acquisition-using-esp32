@@ -30,7 +30,9 @@ Working Principle:-
 3. The ESP32 continuously compares the sensor readings with predefined threshold values.
 4. If any monitored parameter exceeds its configured limit, the LED starts blinking.
 5. When readings return within the specified limits, the alert condition is deactivated.
-
+6. In this case the values are -- Ultrasonic sensor = 30,Temperature = 20 C and Humidity = 30
+7. When distance is greater than 30 or temperature and humidity exceeds their preset values,the LED starts blinking.
+   
 Circuit Diagram:-
 
 (circuit diagram png availabe in repository)
